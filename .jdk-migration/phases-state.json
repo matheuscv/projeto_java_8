@@ -1,0 +1,52 @@
+{
+  "phases": {
+    "0": {
+      "status": "pending",
+      "gateToken": null,
+      "approvedAt": null,
+      "approvedBy": null,
+      "branch": null,
+      "executedAt": null
+    },
+    "1": {
+      "status": "pending",
+      "gateToken": null,
+      "approvedAt": null,
+      "approvedBy": null,
+      "branch": null,
+      "executedAt": null
+    },
+    "2": {
+      "status": "pending",
+      "gateToken": null,
+      "approvedAt": null,
+      "approvedBy": null,
+      "branch": null,
+      "executedAt": null
+    },
+    "3": {
+      "status": "not_applicable",
+      "gateToken": null,
+      "approvedAt": null,
+      "approvedBy": null,
+      "branch": null,
+      "executedAt": null
+    },
+    "4": {
+      "status": "not_applicable",
+      "gateToken": null,
+      "approvedAt": null,
+      "approvedBy": null,
+      "branch": null,
+      "executedAt": null
+    },
+    "5": {
+      "status": "pending",
+      "gateToken": null,
+      "approvedAt": null,
+      "approvedBy": null,
+      "branch": null,
+      "executedAt": null
+    }
+  }
+}

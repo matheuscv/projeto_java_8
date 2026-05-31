@@ -1,0 +1,172 @@
+{
+  "projectPath": "C:\\devtools\\estudos\\labs\\projeto_java_1_8",
+  "generatedAt": "2026-05-31T22:26:28.569Z",
+  "sourceJdk": "8",
+  "targetJdk": "21",
+  "detectedStacks": [],
+  "phases": [
+    {
+      "number": 0,
+      "name": "Descoberta & Baseline",
+      "criticality": "low",
+      "applicable": true,
+      "estimatedDays": 0.5,
+      "automationLevel": "high",
+      "recipes": [],
+      "riskItems": [],
+      "manualItems": [],
+      "gateDescription": "Humano aprova o plano de migração e confirma cobertura de testes adequada (≥ 80%).",
+      "prerequisitesForHuman": [
+        "Cobertura de testes ≥ 80%",
+        "Acesso ao repositório Git do projeto"
+      ]
+    },
+    {
+      "number": 1,
+      "name": "Infraestrutura & Build",
+      "criticality": "low",
+      "applicable": true,
+      "estimatedDays": 0.5,
+      "automationLevel": "high",
+      "recipes": [
+        "update-compiler-target-21"
+      ],
+      "riskItems": [],
+      "manualItems": [],
+      "gateDescription": "Build verde no JDK 21 (mvn clean compile sem erros).",
+      "prerequisitesForHuman": [
+        "JDK 21 instalado no ambiente de CI",
+        "Maven disponível no PATH"
+      ]
+    },
+    {
+      "number": 2,
+      "name": "Modernização de Linguagem",
+      "criticality": "medium",
+      "applicable": true,
+      "estimatedDays": 8,
+      "automationLevel": "high",
+      "recipes": [
+        "org.openrewrite.java.migrate.UpgradeToJava21"
+      ],
+      "riskItems": [
+        {
+          "id": "javax.xml.bind",
+          "severity": "critical",
+          "title": "javax.xml.bind — removido no JDK 11",
+          "description": "Módulo JAXB removido do JDK no JDK 11 (JEP-320). Adicionar dependência jakarta.xml.bind-api + implementação (e.g. glassfish).",
+          "file": "src\\main\\java\\br\\com\\crud\\export\\XmlExporter.java",
+          "line": null,
+          "automationAvailable": true,
+          "recipe": "org.openrewrite.java.migrate.jakarta.JavaxXmlBindMigrationToJakartaXmlBind"
+        },
+        {
+          "id": "java.lang.Thread#stop",
+          "severity": "high",
+          "title": "java.lang.Thread#stop — removido no JDK 20",
+          "description": "Thread.stop() lança UnsupportedOperationException desde JDK 20. Substituir por padrão de flag de cancelamento.",
+          "file": "src\\main\\java\\br\\com\\crud\\ui\\ConsoleMenu.java",
+          "line": null,
+          "automationAvailable": false,
+          "recipe": null
+        },
+        {
+          "id": "java.lang.Object#finalize",
+          "severity": "medium",
+          "title": "java.lang.Object#finalize — removido no JDK 18",
+          "description": "finalize() deprecado para remoção no JDK 18 (JEP-421). Usar Cleaner API ou AutoCloseable.",
+          "file": "src\\main\\java\\br\\com\\crud\\dao\\ContatoDAO.java",
+          "line": null,
+          "automationAvailable": true,
+          "recipe": "org.openrewrite.java.migrate.lang.ReplaceDeprecatedFinalize"
+        },
+        {
+          "id": "java.util.Observable",
+          "severity": "low",
+          "title": "java.util.Observable — removido no JDK 9",
+          "description": "Observable deprecado no JDK 9. Substituir por implementação de listener/event bus.",
+          "file": "src\\main\\java\\br\\com\\crud\\service\\ContatoService.java",
+          "line": null,
+          "automationAvailable": false,
+          "recipe": null
+        },
+        {
+          "id": "java.util.Observer",
+          "severity": "low",
+          "title": "java.util.Observer — removido no JDK 9",
+          "description": "java.util.Observer e java.util.Observable deprecados no JDK 9. Funcional mas marcado para eventual remoção.",
+          "file": "src\\main\\java\\br\\com\\crud\\service\\ContatoService.java",
+          "line": null,
+          "automationAvailable": false,
+          "recipe": null
+        }
+      ],
+      "manualItems": [],
+      "gateDescription": "Diff revisado pelo responsável técnico + todos os testes verdes no JDK 21.",
+      "prerequisitesForHuman": [
+        "Fase 1 concluída com build verde no JDK 21",
+        "Code review do diff gerado pelo OpenRewrite"
+      ]
+    },
+    {
+      "number": 3,
+      "name": "Namespace Jakarta & Frameworks",
+      "criticality": "high",
+      "applicable": false,
+      "estimatedDays": 0.5,
+      "automationLevel": "none",
+      "recipes": [],
+      "riskItems": [],
+      "manualItems": [],
+      "gateDescription": "Aplicação sobe no servidor alvo; smoke tests de integração passando.",
+      "prerequisitesForHuman": [
+        "Ambiente de staging com servidor de aplicação configurado",
+        "Smoke tests definidos para validar inicialização"
+      ]
+    },
+    {
+      "number": 4,
+      "name": "Refatoração Semântica Assistida",
+      "criticality": "critical",
+      "applicable": false,
+      "estimatedDays": 0.5,
+      "automationLevel": "none",
+      "recipes": [],
+      "riskItems": [],
+      "manualItems": [],
+      "gateDescription": "Paridade funcional confirmada item a item pelo responsável técnico e funcional.",
+      "prerequisitesForHuman": [
+        "Lista de casos de teste funcionais mapeados",
+        "Ambiente de homologação disponível"
+      ]
+    },
+    {
+      "number": 5,
+      "name": "Validação Final & Cutover",
+      "criticality": "medium",
+      "applicable": true,
+      "estimatedDays": 1,
+      "automationLevel": "high",
+      "recipes": [],
+      "riskItems": [],
+      "manualItems": [],
+      "gateDescription": "Sign-off da liderança técnica e funcional. Aprovação formal para cutover em produção.",
+      "prerequisitesForHuman": [
+        "Sign-off do responsável técnico",
+        "Sign-off do responsável funcional",
+        "Plano de rollback documentado"
+      ]
+    }
+  ],
+  "totalEstimatedDays": 10,
+  "manualReviewRequired": false,
+  "summary": "Projeto: JDK 8 → JDK 21\nStacks detectadas: \nFases aplicáveis: 4/6 (4 com automação alta)\n✓ Nenhum item de revisão manual crítico detectado.\nEsforço estimado total: 10.0 dias",
+  "phasesState": {
+    "0": { "status": "pending", "gateToken": null, "approvedAt": null, "approvedBy": null, "branch": null, "executedAt": null },
+    "1": { "status": "pending", "gateToken": null, "approvedAt": null, "approvedBy": null, "branch": null, "executedAt": null },
+    "2": { "status": "pending", "gateToken": null, "approvedAt": null, "approvedBy": null, "branch": null, "executedAt": null },
+    "3": { "status": "not_applicable", "gateToken": null, "approvedAt": null, "approvedBy": null, "branch": null, "executedAt": null },
+    "4": { "status": "not_applicable", "gateToken": null, "approvedAt": null, "approvedBy": null, "branch": null, "executedAt": null },
+    "5": { "status": "pending", "gateToken": null, "approvedAt": null, "approvedBy": null, "branch": null, "executedAt": null }
+  }
+}

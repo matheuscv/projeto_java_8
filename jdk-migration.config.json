@@ -1,0 +1,68 @@
+{
+  "projectPath": "C:\\devtools\\estudos\\labs\\projeto_java_1_8",
+  "sourceJdk": "8",
+  "targetJdk": "21",
+  "buildSystem": "maven",
+  "isMultiModule": false,
+  "javaHome21": "C:\\Program Files\\Eclipse Adoptium\\jdk-21",
+  "stack": [],
+  "testCoverageThreshold": 80,
+  "gitEnabled": true,
+  "autoRollbackOnFailure": true,
+  "phases": [
+    {
+      "number": 0,
+      "status": "approved",
+      "gateToken": "jdkm.1.0.6a1cb69a.45f33382b3ae214a4da4d7405279dd4e",
+      "approvedAt": "2026-05-31T22:30:50.963Z",
+      "approvedBy": "Matheus Vieira",
+      "branch": null,
+      "executedAt": null
+    },
+    {
+      "number": 1,
+      "status": "pending",
+      "gateToken": null,
+      "approvedAt": null,
+      "approvedBy": null,
+      "branch": null,
+      "executedAt": null
+    },
+    {
+      "number": 2,
+      "status": "pending",
+      "gateToken": null,
+      "approvedAt": null,
+      "approvedBy": null,
+      "branch": null,
+      "executedAt": null
+    },
+    {
+      "number": 3,
+      "status": "not_applicable",
+      "gateToken": null,
+      "approvedAt": null,
+      "approvedBy": null,
+      "branch": null,
+      "executedAt": null
+    },
+    {
+      "number": 4,
+      "status": "not_applicable",
+      "gateToken": null,
+      "approvedAt": null,
+      "approvedBy": null,
+      "branch": null,
+      "executedAt": null
+    },
+    {
+      "number": 5,
+      "status": "pending",
+      "gateToken": null,
+      "approvedAt": null,
+      "approvedBy": null,
+      "branch": null,
+      "executedAt": null
+    }
+  ]
+}

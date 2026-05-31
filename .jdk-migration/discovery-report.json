@@ -1,0 +1,135 @@
+{
+  "projectPath": "C:\\devtools\\estudos\\labs\\projeto_java_1_8",
+  "timestamp": "2026-05-31T22:25:01.175Z",
+  "sourceJdk": "8",
+  "detectedStacks": [],
+  "buildSystem": "maven",
+  "staticAnalysis": {
+    "jdeprscanItemCount": 0,
+    "sourceItemCount": 46,
+    "jdepsViolations": [],
+    "splitPackages": [],
+    "runtimeWarnings": [],
+    "javaHomeUsed": "C:\\Program Files\\Eclipse Adoptium\\jdk-8.0.492.9-hotspot\\",
+    "compiledClassesFound": true
+  },
+  "knowledgeCorrelation": [
+    {
+      "apiPattern": "javax.xml.bind",
+      "severity": "critical",
+      "foundInFiles": [
+        "src\\main\\java\\br\\com\\crud\\export\\XmlExporter.java",
+        "src\\main\\java\\br\\com\\crud\\model\\Contato.java",
+        "src\\main\\java\\br\\com\\crud\\model\\ContatoList.java",
+        "src\\main\\java\\br\\com\\crud\\ui\\ConsoleMenu.java",
+        "src\\test\\java\\br\\com\\crud\\export\\XmlExporterTest.java",
+        "src\\test\\java\\br\\com\\crud\\ui\\ConsoleMenuTest.java"
+      ],
+      "removedInJdk": 11,
+      "jep": "JEP-320",
+      "replacement": "jakarta.xml.bind (dependência externa: jakarta.xml.bind:jakarta.xml.bind-api)",
+      "recipe": "org.openrewrite.java.migrate.jakarta.JavaxXmlBindMigrationToJakartaXmlBind",
+      "affectsStacks": [
+        "rest",
+        "spring-boot",
+        "ejb",
+        "weblogic"
+      ],
+      "migrationNote": "Módulo JAXB removido do JDK no JDK 11 (JEP-320). Adicionar dependência jakarta.xml.bind-api + implementação (e.g. glassfish).",
+      "automatable": true
+    },
+    {
+      "apiPattern": "java.lang.Thread#stop",
+      "severity": "high",
+      "foundInFiles": [
+        "src\\main\\java\\br\\com\\crud\\ui\\ConsoleMenu.java"
+      ],
+      "removedInJdk": 20,
+      "jep": null,
+      "replacement": "Loop com flag de interrupção (volatile boolean) + Thread.interrupt()",
+      "recipe": null,
+      "affectsStacks": [
+        "rest",
+        "spring-boot",
+        "ejb",
+        "spring-batch"
+      ],
+      "migrationNote": "Thread.stop() lança UnsupportedOperationException desde JDK 20. Substituir por padrão de flag de cancelamento.",
+      "automatable": false
+    },
+    {
+      "apiPattern": "java.lang.Object#finalize",
+      "severity": "medium",
+      "foundInFiles": [
+        "src\\main\\java\\br\\com\\crud\\dao\\ContatoDAO.java",
+        "src\\main\\java\\br\\com\\crud\\model\\Contato.java",
+        "src\\main\\java\\br\\com\\crud\\ui\\ConsoleMenu.java"
+      ],
+      "removedInJdk": 18,
+      "jep": "JEP-421",
+      "replacement": "java.lang.ref.Cleaner ou try-with-resources",
+      "recipe": "org.openrewrite.java.migrate.lang.ReplaceDeprecatedFinalize",
+      "affectsStacks": [
+        "rest",
+        "spring-boot",
+        "ejb"
+      ],
+      "migrationNote": "finalize() deprecado para remoção no JDK 18 (JEP-421). Usar Cleaner API ou AutoCloseable.",
+      "automatable": true
+    },
+    {
+      "apiPattern": "java.util.Observable",
+      "severity": "low",
+      "foundInFiles": [
+        "src\\main\\java\\br\\com\\crud\\service\\ContatoService.java",
+        "src\\main\\java\\br\\com\\crud\\ui\\ConsoleMenu.java",
+        "src\\test\\java\\br\\com\\crud\\service\\ContatoServiceTest.java",
+        "src\\test\\java\\br\\com\\crud\\ui\\ConsoleMenuTest.java"
+      ],
+      "removedInJdk": 9,
+      "jep": null,
+      "replacement": "java.beans.PropertyChangeSupport ou biblioteca de eventos",
+      "recipe": null,
+      "affectsStacks": [
+        "rest",
+        "spring-boot"
+      ],
+      "migrationNote": "Observable deprecado no JDK 9. Substituir por implementação de listener/event bus.",
+      "automatable": false
+    },
+    {
+      "apiPattern": "java.util.Observer",
+      "severity": "low",
+      "foundInFiles": [
+        "src\\main\\java\\br\\com\\crud\\service\\ContatoService.java",
+        "src\\main\\java\\br\\com\\crud\\ui\\ConsoleMenu.java",
+        "src\\test\\java\\br\\com\\crud\\service\\ContatoServiceTest.java"
+      ],
+      "removedInJdk": 9,
+      "jep": null,
+      "replacement": "java.beans.PropertyChangeListener ou padrão Observer custom",
+      "recipe": null,
+      "affectsStacks": [
+        "rest",
+        "spring-boot"
+      ],
+      "migrationNote": "java.util.Observer e java.util.Observable deprecados no JDK 9. Funcional mas marcado para eventual remoção.",
+      "automatable": false
+    }
+  ],
+  "profilerReports": [],
+  "riskSummary": {
+    "critical": 1,
+    "high": 1,
+    "medium": 1,
+    "low": 2,
+    "manualReviewRequired": true,
+    "estimatedEffortDays": 8
+  },
+  "prerequisites": {
+    "jdk21Available": true,
+    "gitAvailable": true,
+    "compiledClassesFound": true
+  },
+  "savedReportPath": "C:\\devtools\\estudos\\labs\\projeto_java_1_8\\.jdk-migration\\discovery-report.json"
+}

@@ -4,7 +4,7 @@ import br.com.crud.export.XmlExporter;
 import br.com.crud.model.Contato;
 import br.com.crud.service.ContatoService;
 
-import javax.xml.bind.JAXBException;
+import jakarta.xml.bind.JAXBException;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.List;
@@ -249,17 +249,8 @@ public class ConsoleMenu implements Observer {
         rodando = false;
 
         if (autoSaveThread != null && autoSaveThread.isAlive()) {
-            System.out.println("[AutoSave] Encerrando via Thread.stop()...");
-            // Thread.stop() - deprecated desde Java 1.2
-            // No Java 20+: lança UnsupportedOperationException
-            // Ponto de falha real durante a migração para Java 21
-            try {
-                autoSaveThread.stop();
-            } catch (UnsupportedOperationException e) {
-                // Este bloco é alcançado no Java 20+
-                System.out.println("[AutoSave] Thread.stop() não suportado nesta JVM: " + e.getMessage());
-                autoSaveThread.interrupt(); // alternativa correta para Java moderno
-            }
+            System.out.println("[AutoSave] Encerrando thread...");
+            autoSaveThread.interrupt();
         }
 
         scanner.close();

@@ -1,11 +1,11 @@
 package br.com.crud.model;
 
-import javax.xml.bind.annotation.XmlAccessType;
-import javax.xml.bind.annotation.XmlAccessorType;
-import javax.xml.bind.annotation.XmlElement;
-import javax.xml.bind.annotation.XmlRootElement;
-import javax.xml.bind.annotation.XmlSchemaType;
-import javax.xml.bind.annotation.XmlTransient;
+import jakarta.xml.bind.annotation.XmlAccessType;
+import jakarta.xml.bind.annotation.XmlAccessorType;
+import jakarta.xml.bind.annotation.XmlElement;
+import jakarta.xml.bind.annotation.XmlRootElement;
+import jakarta.xml.bind.annotation.XmlSchemaType;
+import jakarta.xml.bind.annotation.XmlTransient;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.GregorianCalendar;
@@ -61,18 +61,6 @@ public class Contato {
         int hora = dataAtualizacao.get(Calendar.HOUR_OF_DAY);
         int min = dataAtualizacao.get(Calendar.MINUTE);
         System.out.printf("[Contato] Modificado em: %02d/%02d/%d %02d:%02d%n", dia, mes, ano, hora, min);
-    }
-
-    /**
-     * finalize() - deprecated for removal desde Java 9 (JEP 421 no Java 18 reforçou a deprecação).
-     * No Java 21 ainda existe mas é considerado legado. Será removido em versão futura.
-     * Substituto moderno: java.lang.ref.Cleaner (disponível desde Java 9).
-     */
-    @Override
-    @SuppressWarnings("deprecation")
-    protected void finalize() throws Throwable {
-        System.out.println("[GC] finalize() chamado para: " + nome + " <" + email + ">");
-        super.finalize();
     }
 
     public int getId() { return id; }

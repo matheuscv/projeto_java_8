@@ -146,14 +146,4 @@ public class ContatoDAO {
         }
     }
 
-    /**
-     * finalize() como fallback de fechamento de conexão (padrão legado, não confiável).
-     * Substituído por try-with-resources ou java.lang.ref.Cleaner no Java moderno.
-     */
-    @Override
-    @SuppressWarnings("deprecation")
-    protected void finalize() throws Throwable {
-        fechar();
-        super.finalize();
-    }
 }

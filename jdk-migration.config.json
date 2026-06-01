@@ -39,19 +39,19 @@
     },
     {
       "number": 3,
-      "status": "not_applicable",
-      "gateToken": null,
-      "approvedAt": null,
-      "approvedBy": null,
+      "status": "approved",
+      "gateToken": "jdkm.1.3.6a1d7ca2.55f6a37922b20a6fac62061703e33372",
+      "approvedAt": "2026-06-01T12:35:46.295Z",
+      "approvedBy": "Matheus Vieira",
       "branch": null,
       "executedAt": null
     },
     {
       "number": 4,
-      "status": "not_applicable",
-      "gateToken": null,
-      "approvedAt": null,
-      "approvedBy": null,
+      "status": "approved",
+      "gateToken": "jdkm.1.4.6a1d7ca6.c12de138a254d038ed7c17c155c43c7a",
+      "approvedAt": "2026-06-01T12:35:50.190Z",
+      "approvedBy": "Matheus Vieira",
       "branch": null,
       "executedAt": null
     },

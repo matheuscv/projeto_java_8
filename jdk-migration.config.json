@@ -16,8 +16,8 @@
       "gateToken": "jdkm.1.0.6a1cb69a.45f33382b3ae214a4da4d7405279dd4e",
       "approvedAt": "2026-05-31T22:30:50.963Z",
       "approvedBy": "Matheus Vieira",
-      "branch": null,
-      "executedAt": null
+      "branch": "migrate/jdk8-to-jdk21",
+      "executedAt": "2026-05-31T22:30:50.963Z"
     },
     {
       "number": 1,
@@ -25,7 +25,7 @@
       "gateToken": "jdkm.1.1.6a1d74c9.9db71c63fee9f674d92c424ca6796f98",
       "approvedAt": "2026-06-01T12:02:17.323Z",
       "approvedBy": "Matheus Vieira",
-      "branch": "master",
+      "branch": "migrate/jdk8-to-jdk21",
       "executedAt": "2026-06-01T00:00:00.000Z"
     },
     {
@@ -34,8 +34,8 @@
       "gateToken": "jdkm.1.2.6a1d799e.8d3baabf4d54868e310ec96b331e2274",
       "approvedAt": "2026-06-01T12:22:54.353Z",
       "approvedBy": "Matheus Vieira",
-      "branch": null,
-      "executedAt": null
+      "branch": "migrate/jdk8-to-jdk21",
+      "executedAt": "2026-06-01T12:22:54.353Z"
     },
     {
       "number": 3,

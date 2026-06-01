@@ -274,16 +274,15 @@ public class ConsoleMenu implements Observer {
 
     private void exibirBoasVindas() {
         System.out.println("\n" + SEPARADOR);
-        System.out.println("  ContactCRUD - Demo de APIs Legadas Java 1.8");
+        System.out.println("  ContactCRUD - Migrado para Java 21");
         System.out.println(LINHA);
-        System.out.println("  APIs em uso (removidas/quebradas no Java 21):");
-        System.out.println("  * Nashorn ScriptEngine  -> removido no Java 15");
-        System.out.println("  * JAXB (javax.xml.bind) -> removido no Java 11");
-        System.out.println("  * SecurityManager       -> quebrado no Java 17+");
-        System.out.println("  * Thread.stop()         -> quebrado no Java 20+");
-        System.out.println("  * Observable/Observer   -> deprecated no Java 9");
-        System.out.println("  * finalize()            -> deprecated no Java 9");
-        System.out.println("  * java.util.Date/Cal.   -> deprecated no Java 8");
+        System.out.println("  APIs migradas (incompatíveis com Java 21):");
+        System.out.println("  * Nashorn  -> substituído por validação Java pura");
+        System.out.println("  * JAXB     -> jakarta.xml.bind-api:4.0.2");
+        System.out.println("  * SecurityManager -> removido");
+        System.out.println("  * Thread.stop()   -> substituído por interrupt()");
+        System.out.println("  * finalize()      -> removido");
+        System.out.println("  Pendente: Observable/Observer (deprecated, funcional no Java 21)");
         System.out.println(SEPARADOR);
     }
 

@@ -16,7 +16,7 @@ import java.util.Scanner;
  * Menu console que implementa Observer (padrão legado).
  *
  * java.util.Observer foi DEPRECATED no Java 9.
- * Também demonstra Thread.stop() que lança UnsupportedOperationException no Java 20+.
+ * Thread encerrada via interrupt() — Thread.stop() removido na migração para Java 21.
  */
 @SuppressWarnings({"deprecation", "CallToThreadStopSuspendOrResumeManager"})
 public class ConsoleMenu implements Observer {

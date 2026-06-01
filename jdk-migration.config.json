@@ -21,10 +21,10 @@
     },
     {
       "number": 1,
-      "status": "executed",
-      "gateToken": null,
-      "approvedAt": null,
-      "approvedBy": null,
+      "status": "approved",
+      "gateToken": "jdkm.1.1.6a1d74c9.9db71c63fee9f674d92c424ca6796f98",
+      "approvedAt": "2026-06-01T12:02:17.323Z",
+      "approvedBy": "Matheus Vieira",
       "branch": "master",
       "executedAt": "2026-06-01T00:00:00.000Z"
     },

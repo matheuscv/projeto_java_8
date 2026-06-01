@@ -57,12 +57,12 @@
     },
     {
       "number": 5,
-      "status": "pending",
-      "gateToken": null,
-      "approvedAt": null,
-      "approvedBy": null,
-      "branch": null,
-      "executedAt": null
+      "status": "executed",
+      "gateToken": "jdkm.1.4.6a1d7ca6.c12de138a254d038ed7c17c155c43c7a",
+      "approvedAt": "2026-06-01T12:35:50.190Z",
+      "approvedBy": "Matheus Vieira",
+      "branch": "migrate/jdk8-to-jdk21",
+      "executedAt": "2026-06-01T12:36:00.000Z"
     }
   ]
 }

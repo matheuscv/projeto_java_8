@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JDK Migration Audit Report</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 14px; color: #1a1a2e; background: #f4f6f9; }
+    .page { max-width: 1100px; margin: 0 auto; padding: 24px 16px; }
+    header { background: linear-gradient(135deg, #0f3460, #1a6b9a); color: #fff; border-radius: 10px; padding: 28px 32px; margin-bottom: 24px; }
+    header h1 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+    header .meta { font-size: 12px; opacity: 0.8; margin-top: 8px; }
+    section { background: #fff; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+    section h2 { font-size: 15px; font-weight: 600; color: #0f3460; border-bottom: 2px solid #e8edf3; padding-bottom: 10px; margin-bottom: 16px; }
+    .cards { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 4px; }
+    .card { flex: 1; min-width: 140px; background: #f8fafd; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px 16px; text-align: center; }
+    .card .num { font-size: 28px; font-weight: 700; }
+    .card .lbl { font-size: 11px; color: #64748b; margin-top: 4px; }
+    .card.red .num  { color: #dc2626; }
+    .card.orange .num { color: #ea580c; }
+    .card.green .num { color: #16a34a; }
+    .card.blue .num  { color: #2563eb; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { text-align: left; background: #f1f5f9; color: #475569; font-weight: 600; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; }
+    td { padding: 8px 10px; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fafbff; }
+    .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 20px; white-space: nowrap; }
+    .badge-critical { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+    .badge-high     { background: #fff7ed; color: #ea580c; border: 1px solid #fed7aa; }
+    .badge-medium   { background: #fffbeb; color: #ca8a04; border: 1px solid #fde68a; }
+    .badge-low      { background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0; }
+    .badge-completed    { background: #f0fdf4; color: #15803d; border: 1px solid #86efac; }
+    .badge-approved     { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .badge-awaiting_gate { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .badge-in_progress  { background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; }
+    .badge-failed       { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+    .badge-rolled_back  { background: #fff7ed; color: #ea580c; border: 1px solid #fed7aa; }
+    .badge-pending      { background: #f8fafc; color: #64748b; border: 1px solid #e2e8f0; }
+    .auto-yes { color: #16a34a; font-weight: 600; }
+    .auto-no  { color: #dc2626; }
+    .recipe   { font-family: monospace; font-size: 11px; color: #475569; background: #f1f5f9; padding: 1px 5px; border-radius: 3px; }
+    .filepath { font-family: monospace; font-size: 11px; color: #64748b; }
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+    .info-item label { font-size: 11px; color: #94a3b8; display: block; margin-bottom: 2px; }
+    .info-item span  { font-size: 13px; font-weight: 500; }
+    .phase-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .phase-num { background: #0f3460; color: #fff; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+    footer { text-align: center; font-size: 11px; color: #94a3b8; padding: 16px 0; }
+    .empty { color: #94a3b8; font-style: italic; font-size: 13px; }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <h1>JDK Migration Audit Report</h1>
+    <div>JDK 8 → JDK 21 &nbsp;|&nbsp; — &nbsp;|&nbsp; maven</div>
+    <div class="meta">
+      Projeto: <code>C:\devtools\estudos\labs\projeto_java_1_8</code><br>
+      Gerado em: 01/06/2026, 09:36:29
+    </div>
+  </header>
+
+  
+  <section>
+    <h2>Resumo Executivo</h2>
+    <div class="cards">
+      <div class="card blue">
+        <div class="num">0/6</div>
+        <div class="lbl">Fases Concluídas</div>
+      </div>
+      <div class="card red">
+        <div class="num">1</div>
+        <div class="lbl">Riscos Críticos</div>
+      </div>
+      <div class="card orange">
+        <div class="num">1</div>
+        <div class="lbl">Riscos Altos</div>
+      </div>
+      <div class="card green">
+        <div class="num">0</div>
+        <div class="lbl">Itens Manuais</div>
+      </div>
+    </div>
+  </section>
+  
+  <section>
+    <h2>Informações do Projeto</h2>
+    <div class="info-grid">
+      <div class="info-item"><label>JDK Fonte</label><span>JDK 8</span></div>
+      <div class="info-item"><label>JDK Destino</label><span>JDK 21</span></div>
+      <div class="info-item"><label>Stacks</label><span>—</span></div>
+      <div class="info-item"><label>Build System</label><span>maven</span></div>
+      <div class="info-item"><label>App Server</label><span>—</span></div>
+      <div class="info-item"><label>Multi-módulo</label><span>Não</span></div>
+      <div class="info-item"><label>Esforço Estimado</label><span>10 dias</span></div>
+    </div>
+  </section>
+  
+  <section>
+    <h2>Descoberta Estática</h2>
+    <div class="info-grid" style="margin-bottom:16px">
+      <div class="info-item"><label>APIs deprecadas (jdeprscan)</label><span>0</span></div>
+      <div class="info-item"><label>Ocorrências no fonte</label><span>46</span></div>
+      <div class="info-item"><label>Violações jdeps</label><span>0</span></div>
+      <div class="info-item"><label>Split packages</label><span>0</span></div>
+      <div class="info-item"><label>Esforço estimado</label><span>8 dias</span></div>
+    </div>
+    
+    <table>
+      <thead><tr><th>API Removida</th><th>Removida em</th><th>Gravidade</th><th>Automação</th></tr></thead>
+      <tbody>
+        
+        <tr>
+          <td class="recipe">javax.xml.bind</td>
+          <td>JDK 11</td>
+          <td><span class="badge badge-critical">critical</span></td>
+          <td><span class="auto-yes">✓ Sim</span></td>
+        </tr>
+        <tr>
+          <td class="recipe">java.lang.Thread#stop</td>
+          <td>JDK 20</td>
+          <td><span class="badge badge-high">high</span></td>
+          <td><span class="auto-no">✗ Manual</span></td>
+        </tr>
+        <tr>
+          <td class="recipe">java.lang.Object#finalize</td>
+          <td>JDK 18</td>
+          <td><span class="badge badge-medium">medium</span></td>
+          <td><span class="auto-yes">✓ Sim</span></td>
+        </tr>
+        <tr>
+          <td class="recipe">java.util.Observable</td>
+          <td>JDK 9</td>
+          <td><span class="badge badge-low">low</span></td>
+          <td><span class="auto-no">✗ Manual</span></td>
+        </tr>
+        <tr>
+          <td class="recipe">java.util.Observer</td>
+          <td>JDK 9</td>
+          <td><span class="badge badge-low">low</span></td>
+          <td><span class="auto-no">✗ Manual</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+  
+  <section>
+    <h2>Registro de Riscos (5)</h2>
+    <table>
+      <thead><tr><th>Gravidade</th><th>Título</th><th>Automação</th><th>Recipe</th><th>Arquivo</th></tr></thead>
+      <tbody>
+        
+        <tr>
+          <td><span class="badge badge-critical">critical</span></td>
+          <td>javax.xml.bind — removido no JDK 11</td>
+          <td><span class="auto-yes">✓ Disponível</span></td>
+          <td><span class="recipe">JavaxXmlBindMigrationToJakartaXmlBind</span></td>
+          <td class="filepath">src\main\java\br\com\crud\export\XmlExporter.java</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-high">high</span></td>
+          <td>java.lang.Thread#stop — removido no JDK 20</td>
+          <td><span class="auto-no">✗ Manual</span></td>
+          <td>—</td>
+          <td class="filepath">src\main\java\br\com\crud\ui\ConsoleMenu.java</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-medium">medium</span></td>
+          <td>java.lang.Object#finalize — removido no JDK 18</td>
+          <td><span class="auto-yes">✓ Disponível</span></td>
+          <td><span class="recipe">ReplaceDeprecatedFinalize</span></td>
+          <td class="filepath">src\main\java\br\com\crud\dao\ContatoDAO.java</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-low">low</span></td>
+          <td>java.util.Observable — removido no JDK 9</td>
+          <td><span class="auto-no">✗ Manual</span></td>
+          <td>—</td>
+          <td class="filepath">src\main\java\br\com\crud\service\ContatoService.java</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-low">low</span></td>
+          <td>java.util.Observer — removido no JDK 9</td>
+          <td><span class="auto-no">✗ Manual</span></td>
+          <td>—</td>
+          <td class="filepath">src\main\java\br\com\crud\service\ContatoService.java</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+  
+  <section>
+    <h2>Status das Fases</h2>
+    <table>
+      <thead><tr><th>#</th><th>Fase</th><th>Status</th><th>Aprovado por</th><th>Data de Aprovação</th><th>Branch Git</th></tr></thead>
+      <tbody>
+        
+        <tr>
+          <td>0</td>
+          <td>Descoberta &amp; Baseline</td>
+          <td><span class="badge badge-approved">approved</span></td>
+          <td>Matheus Vieira</td>
+          <td>31/05/2026, 19:30:50</td>
+          <td class="filepath"><span class="empty">—</span></td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>Infraestrutura &amp; Build</td>
+          <td><span class="badge badge-approved">approved</span></td>
+          <td>Matheus Vieira</td>
+          <td>01/06/2026, 09:02:17</td>
+          <td class="filepath"><span class="empty">—</span></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Modernização de Linguagem</td>
+          <td><span class="badge badge-approved">approved</span></td>
+          <td>Matheus Vieira</td>
+          <td>01/06/2026, 09:22:54</td>
+          <td class="filepath"><span class="empty">—</span></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Namespace Jakarta &amp; Frameworks</td>
+          <td><span class="badge badge-approved">approved</span></td>
+          <td>Matheus Vieira</td>
+          <td>01/06/2026, 09:35:46</td>
+          <td class="filepath"><span class="empty">—</span></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Refatoração Semântica Assistida</td>
+          <td><span class="badge badge-approved">approved</span></td>
+          <td>Matheus Vieira</td>
+          <td>01/06/2026, 09:35:50</td>
+          <td class="filepath"><span class="empty">—</span></td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>Validação Final &amp; Cutover</td>
+          <td><span class="badge badge-executed">executed</span></td>
+          <td>Matheus Vieira</td>
+          <td>01/06/2026, 09:35:50</td>
+          <td class="filepath"><span class="empty">—</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+  <section><h2>Itens de Revisão Manual</h2><p class="empty">Nenhum item de revisão manual registrado.</p></section>
+  
+  <section>
+    <h2>Trilha de Auditoria</h2>
+    <table>
+      <thead><tr><th>Data/Hora</th><th>Evento</th></tr></thead>
+      <tbody>
+        
+        <tr>
+          <td style="white-space:nowrap;font-size:12px">31/05/2026, 19:30:50</td>
+          <td>Fase 0 aprovada por <strong>Matheus Vieira</strong></td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;font-size:12px">31/05/2026, 19:30:50</td>
+          <td>Fase 0 executada</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;font-size:12px">31/05/2026, 21:00:00</td>
+          <td>Fase 1 executada</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;font-size:12px">01/06/2026, 09:02:17</td>
+          <td>Fase 1 aprovada por <strong>Matheus Vieira</strong></td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;font-size:12px">01/06/2026, 09:22:54</td>
+          <td>Fase 2 aprovada por <strong>Matheus Vieira</strong></td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;font-size:12px">01/06/2026, 09:22:54</td>
+          <td>Fase 2 executada</td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;font-size:12px">01/06/2026, 09:35:46</td>
+          <td>Fase 3 aprovada por <strong>Matheus Vieira</strong></td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;font-size:12px">01/06/2026, 09:35:50</td>
+          <td>Fase 4 aprovada por <strong>Matheus Vieira</strong></td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;font-size:12px">01/06/2026, 09:35:50</td>
+          <td>Fase 5 aprovada por <strong>Matheus Vieira</strong></td>
+        </tr>
+        <tr>
+          <td style="white-space:nowrap;font-size:12px">01/06/2026, 09:36:00</td>
+          <td>Fase 5 executada</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    Gerado por jdk-migration-mcp &nbsp;•&nbsp; 2026-06-01T12:36:29.572Z
+  </footer>
+
+</div>
+</body>
+</html>
